@@ -1,0 +1,30 @@
+{
+    "name": "armorshard/libslocal",
+    "type": "library",
+    "version": "1.0.0",
+    "require": {
+        "php": "^8.4",
+        "sof3/infoapi": "dev-master#40891c93a16da918df4d93a2e16c9dc4c95fae93"
+    },
+    "require-dev": {
+        "pocketmine/pocketmine-mp": "^5.0.0"
+    },
+    "license": "AGPL-3.0",
+    "autoload": {
+        "psr-4": {
+            "armorshard\\libslocal\\": "src/armorshard/libslocal/"
+        }
+    },
+    "authors": [
+        {
+            "name": "armorshard",
+            "email": "182062526+armorshard@users.noreply.github.com"
+        }
+    ],
+    "extra": {
+        "virion": {
+            "spec": "3.1",
+            "namespace-root": "armorshard\\libslocal"
+        }
+    }
+}
