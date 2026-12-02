@@ -19,6 +19,9 @@ use function preg_match;
 use function sprintf;
 use function yaml_parse_file;
 
+/**
+ * Convenience methods to create {@see Translator} instances.
+ */
 final class TranslatorFactory {
     private const array POCKETMINE_SERVER_LANGUAGE_TO_LOCALE = [
         'eng' => 'en_US',
@@ -26,6 +29,13 @@ final class TranslatorFactory {
     ];
 
     /**
+     * Creates a {@see Translator} instance from the given {@see PluginBase}
+     * and {@see MessageRenderer}.
+     * Messages are read from yml files in a 'lang' directory located in the
+     * plugin's resources folder. The filename of those files must be xx_YY.yml
+     * in order of them to be recognized (e.g. en_US.yml).
+     * Supported locales are listed in the {@see Locale} enum.
+     *
      * @throws TranslatorFactoryException
      */
     public static function fromPluginBaseWithLangDirectory(
@@ -53,7 +63,7 @@ final class TranslatorFactory {
 
     /**
      * @return array<string, array<string, string>>
-     * @throws UnexpectedValueException From DirectoryIterator
+     * @throws UnexpectedValueException from DirectoryIterator
      * @throws ErrorException from trapAndRemoveFalse
      */
     private static function load(string $langDir): array {

@@ -20,7 +20,19 @@ final class ArrayTranslator implements Translator {
     private array $nestedCache = [];
 
     /**
-     * @param array<string, array<string, mixed>> $config
+     * Example:
+     * ```php
+     * $a = ['en_US' => ['msg1' => 'Hello {player}!']];
+     * $defaultLocale = Locale::en_US;
+     * $renderer = new MessageRenderer();
+     * $logger = new SimpleLogger();
+     * new ArrayTranslator($a, $defaultLocale, $renderer, $logger);
+     * ```
+     *
+     * @param array<string, array<string, mixed>> $config The array should have
+     * locale names as keys (e.g. 'en_US'), and arrays mapping message keys to
+     * localized messages as values. Note that if the message keys contain a dot,
+     * the behaviour of this class is undefined.
      */
     public function __construct(
         private readonly array $config,

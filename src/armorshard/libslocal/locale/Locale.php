@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace armorshard\libslocal\locale;
 
-//@mago-expect lint:too-many-enum-cases
+/**
+ * Locales supported by Minecraft Bedrock. Taken from
+ * {@link https://github.com/Mojang/bedrock-samples/blob/main/resource_pack/texts/language_names.json}
+ *
+ * @mago-expect lint:too-many-enum-cases
+ */
 enum Locale: string {
-    // https://github.com/Mojang/bedrock-samples/blob/main/resource_pack/texts/language_names.json
     case en_US = 'en_US';
     case en_GB = 'en_GB';
     case de_DE = 'de_DE';
