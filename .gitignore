@@ -1,2 +1,25 @@
-/vendor/
-/.php*
+# Composer
+vendor/
+
+# Builds
+out/
+config.mk
+
+# Phive
+tools/
+
+# Cache files
+.php-cs-fixer.cache
+.cache/
+
+# Local configs
+phpunit.xml
+
+# IDE files
+.idea/
+.vscode/
+.zed/
+*.swp
+*.bak
+*~
+tags

@@ -7,6 +7,7 @@ namespace armorshard\libslocal\translator;
 use armorshard\libslocal\locale\Locale;
 use armorshard\libslocal\renderer\MessageRenderer;
 use Logger;
+use Override;
 use pocketmine\command\CommandSender;
 use pocketmine\player\Player;
 
@@ -15,6 +16,9 @@ use function is_array;
 use function is_string;
 use function sprintf;
 
+/**
+ * @phpstan-type StringArr array<string, string|StringArr>
+ */
 final class ArrayTranslator implements Translator {
     /** @var array<string, array<string, string>> */
     private array $nestedCache = [];
@@ -22,17 +26,17 @@ final class ArrayTranslator implements Translator {
     /**
      * Example:
      * ```php
-     * $a = ['en_US' => ['msg1' => 'Hello {player}!']];
+     * $a = ['en_US' => ['msg1' => 'Hello {player}!', 'category' => ['msg' => 'Test']]];
      * $defaultLocale = Locale::en_US;
      * $renderer = new MessageRenderer();
      * $logger = new SimpleLogger();
      * new ArrayTranslator($a, $defaultLocale, $renderer, $logger);
      * ```
      *
-     * @param array<string, array<string, mixed>> $config The array should have
-     * locale names as keys (e.g. 'en_US'), and arrays mapping message keys to
-     * localized messages as values. Note that if the message keys contain a dot,
-     * the behaviour of this class is undefined.
+     * @param StringArr $config The array should have locale names as keys
+     * (e.g. 'en_US'), and arrays mapping message keys to localized messages
+     * as values. Nesting is possible (see example above). Note that if the
+     * message keys contain a dot, the behaviour of this class is undefined.
      */
     public function __construct(
         private readonly array $config,
@@ -41,10 +45,12 @@ final class ArrayTranslator implements Translator {
         private readonly Logger $logger,
     ) {}
 
+    #[Override]
     public function getDefaultLocale(): Locale {
         return $this->defaultLocale;
     }
 
+    #[Override]
     public function getMessageRenderer(): MessageRenderer {
         return $this->messageRenderer;
     }
@@ -73,6 +79,7 @@ final class ArrayTranslator implements Translator {
     /**
      * @param array<string, mixed> $params
      */
+    #[Override]
     public function translate(Locale|CommandSender $localeOrSender, string $messageKey, array $params = []): string {
         if ($localeOrSender instanceof CommandSender) {
             $locale = $localeOrSender instanceof Player

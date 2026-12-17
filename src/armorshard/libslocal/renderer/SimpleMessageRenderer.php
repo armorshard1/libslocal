@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace armorshard\libslocal\renderer;
 
 use InvalidArgumentException;
+use Override;
 use pocketmine\command\CommandSender;
 use pocketmine\player\Player;
 use pocketmine\utils\TextFormat;
@@ -23,7 +24,10 @@ use function substr;
 final class SimpleMessageRenderer implements MessageRenderer {
     /**
      * @param array<string, mixed> $params
+     *
+     * @throws InvalidArgumentException
      */
+    #[Override]
     public function render(string $template, array $params = []): string {
         $out = '';
         for ($i = 0, $max = strlen($template); $i < $max; ++$i) {
@@ -65,6 +69,9 @@ final class SimpleMessageRenderer implements MessageRenderer {
         return TextFormat::colorize($out);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     private static function toString(mixed $v): string {
         //Check this first because Player is Stringable...
         if ($v instanceof CommandSender) {

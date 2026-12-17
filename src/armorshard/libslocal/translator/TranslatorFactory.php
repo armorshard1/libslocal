@@ -15,12 +15,17 @@ use Symfony\Component\Filesystem\Path;
 use UnexpectedValueException;
 
 use function explode;
+use function is_array;
+use function is_string;
 use function preg_match;
+use function print_r;
 use function sprintf;
 use function yaml_parse_file;
 
 /**
  * Convenience methods to create {@see Translator} instances.
+ *
+ * @phpstan-type StringArr array<string, string|StringArr>
  */
 final class TranslatorFactory {
     private const array POCKETMINE_SERVER_LANGUAGE_TO_LOCALE = [
@@ -62,7 +67,7 @@ final class TranslatorFactory {
     }
 
     /**
-     * @return array<string, array<string, string>>
+     * @return StringArr
      * @throws UnexpectedValueException from DirectoryIterator
      * @throws ErrorException from trapAndRemoveFalse
      */
@@ -81,10 +86,40 @@ final class TranslatorFactory {
             if ($fileRealPath === false) {
                 continue;
             }
-            $content = ErrorToExceptionHandler::trapAndRemoveFalse(static fn() => yaml_parse_file($fileRealPath));
-            $rv[$locale->value] = $content;
+            $rv[$locale->value] = self::yamlParseLangArray($fileRealPath);
         }
-        //TODO(armorshard1): validate types
-        return $rv; //@phpstan-ignore-line
+        return $rv;
+    }
+
+    /**
+     * @return StringArr
+     * @throws ErrorException from trapAndRemoveFalse
+     * @throws UnexpectedValueException
+     */
+    private static function yamlParseLangArray(string $path): array {
+        //@mago-expect analyzer:mixed-assignment
+        $content = ErrorToExceptionHandler::trap(static fn(): mixed => yaml_parse_file($path));
+        if (!is_array($content)) {
+            throw new UnexpectedValueException(sprintf('File %s does not parse to an array', $path));
+        }
+        //@mago-expect analyzer:mixed-assignment
+        foreach ($content as $k => $v) {
+            if (!is_string($k)) {
+                throw new UnexpectedValueException(sprintf(
+                    'File %s contains non string key: %s',
+                    $path,
+                    print_r($k, true),
+                ));
+            }
+            if (!is_string($v)) {
+                throw new UnexpectedValueException(sprintf(
+                    'File %s contains non string value: %s',
+                    $path,
+                    print_r($v, true),
+                ));
+            }
+        }
+        //@mago-expect analyzer:less-specific-return-statement
+        return $content;
     }
 }

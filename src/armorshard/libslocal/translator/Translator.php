@@ -8,6 +8,9 @@ use armorshard\libslocal\locale\Locale;
 use armorshard\libslocal\renderer\MessageRenderer;
 use pocketmine\command\CommandSender;
 
+/**
+ * @api
+ */
 interface Translator {
     public function getDefaultLocale(): Locale;
 

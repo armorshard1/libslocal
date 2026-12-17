@@ -61,4 +61,21 @@ final class ArrayTranslatorTest extends TestCase {
         );
         $this->assertSame($t->translate(Locale::de_DE, 'key'), 'wert');
     }
+
+    public function testFailsOnPartialKey(): void {
+        $this->expectOutputString(
+            '[WARNING] Message with key "key1" was not found in locale en_US'
+            . PHP_EOL
+            . '[ERROR] Message with key "key1" was not found in default locale en_US'
+            . PHP_EOL,
+        );
+        $logger = new SimpleLogger();
+        $t = new ArrayTranslator(
+            ['en_US' => ['key1' => ['key2' => 'value']]],
+            Locale::en_US,
+            new SimpleMessageRenderer(),
+            $logger,
+        );
+        $this->assertSame($t->translate(Locale::en_US, 'key1'), 'key1');
+    }
 }
