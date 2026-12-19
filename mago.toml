@@ -21,9 +21,7 @@ integrations = []
 
 [linter.rules]
 ambiguous-function-call = { enabled = true }
-literal-named-argument = { enabled = false }
 no-isset = { enabled = false }
-no-else-clause = { enabled = false }
 
 no-fully-qualified-global-class-like = { enabled = true }
 no-fully-qualified-global-constant = { enabled = true }

@@ -81,13 +81,12 @@ final class ArrayTranslator implements Translator {
      */
     #[Override]
     public function translate(Locale|CommandSender $localeOrSender, string $messageKey, array $params = []): string {
-        if ($localeOrSender instanceof CommandSender) {
-            $locale = $localeOrSender instanceof Player
+        $locale = match (true) {
+            $localeOrSender instanceof CommandSender => $localeOrSender instanceof Player
                 ? Locale::tryFrom($localeOrSender->getLocale()) ?? $this->defaultLocale
-                : $this->defaultLocale;
-        } else {
-            $locale = $localeOrSender;
-        }
+                : $this->defaultLocale,
+            default => $localeOrSender,
+        };
         $v = $this->getNested($locale, $messageKey);
         if ($v !== null) {
             return $this->messageRenderer->render($v, $params);

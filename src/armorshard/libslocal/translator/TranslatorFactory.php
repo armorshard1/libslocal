@@ -78,7 +78,7 @@ final class TranslatorFactory {
             if (preg_match('/[a-z][a-z]_[A-Z][A-Z]\.yml/', $fileName) !== 1) {
                 continue;
             }
-            $locale = Locale::tryFrom(explode('.', $fileName, 2)[0]);
+            $locale = Locale::tryFrom(explode('.', $fileName, limit: 2)[0]);
             if ($locale === null) {
                 continue;
             }
@@ -108,14 +108,14 @@ final class TranslatorFactory {
                 throw new UnexpectedValueException(sprintf(
                     'File %s contains non string key: %s',
                     $path,
-                    print_r($k, true),
+                    print_r($k, return: true),
                 ));
             }
             if (!is_string($v)) {
                 throw new UnexpectedValueException(sprintf(
                     'File %s contains non string value: %s',
                     $path,
-                    print_r($v, true),
+                    print_r($v, return: true),
                 ));
             }
         }

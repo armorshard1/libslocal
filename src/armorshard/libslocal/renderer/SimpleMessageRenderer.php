@@ -40,7 +40,7 @@ final class SimpleMessageRenderer implements MessageRenderer {
                     continue;
                 }
 
-                $end = strpos($template, '}', $i + 1);
+                $end = strpos($template, needle: '}', offset: $i + 1);
                 if ($end === false) {
                     throw new InvalidArgumentException(sprintf('Unmatched "{" at position %d', $i));
                 }
