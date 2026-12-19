@@ -17,7 +17,7 @@ use function is_string;
 use function sprintf;
 
 /**
- * @phpstan-type StringArr array<string, string|StringArr>
+ * @phpstan-import-type StringArr from TranslatorFactory
  */
 final class ArrayTranslator implements Translator {
     /** @var array<string, array<string, string>> */
