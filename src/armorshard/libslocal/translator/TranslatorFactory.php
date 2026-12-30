@@ -103,8 +103,18 @@ final class TranslatorFactory {
         if (!is_array($content)) {
             throw new UnexpectedValueException(sprintf('File %s does not parse to an array', $path));
         }
+        self::validateStringArr($content, $path);
+        return $content;
+    }
+
+    /**
+     * @param array<int|string, mixed> $a
+     * @throws UnexpectedValueException
+     * @phpstan-assert StringArr $a
+     */
+    private static function validateStringArr(array $a, string $path): void {
         //@mago-expect analyzer:mixed-assignment
-        foreach ($content as $k => $v) {
+        foreach ($a as $k => $v) {
             if (!is_string($k)) {
                 throw new UnexpectedValueException(sprintf(
                     'File %s contains non string key: %s',
@@ -112,15 +122,17 @@ final class TranslatorFactory {
                     print_r($k, return: true),
                 ));
             }
-            if (!is_string($v)) {
+            if (is_string($v)) {
+                continue;
+            }
+            if (!is_array($v)) {
                 throw new UnexpectedValueException(sprintf(
                     'File %s contains non string value: %s',
                     $path,
                     print_r($v, return: true),
                 ));
             }
+            self::validateStringArr($v, $path);
         }
-        //@mago-expect analyzer:less-specific-return-statement
-        return $content;
     }
 }
