@@ -15,12 +15,13 @@ use Symfony\Component\Filesystem\Path;
 use UnexpectedValueException;
 
 use function explode;
+use function file_get_contents;
 use function is_array;
 use function is_string;
 use function preg_match;
 use function print_r;
 use function sprintf;
-use function yaml_parse_file;
+use function yaml_parse;
 
 /**
  * Convenience methods to create {@see Translator} instances.
@@ -82,11 +83,7 @@ final class TranslatorFactory {
             if ($locale === null) {
                 continue;
             }
-            $fileRealPath = $fileInfo->getRealPath();
-            if ($fileRealPath === false) {
-                continue;
-            }
-            $rv[$locale->value] = self::yamlParseLangArray($fileRealPath);
+            $rv[$locale->value] = self::yamlParseLangArray($fileInfo->getPathname());
         }
         return $rv;
     }
@@ -97,8 +94,12 @@ final class TranslatorFactory {
      * @throws UnexpectedValueException
      */
     private static function yamlParseLangArray(string $path): array {
+        $fileContents = ErrorToExceptionHandler::trap(static fn(): mixed => file_get_contents($path));
+        if (!is_string($fileContents)) {
+            throw new UnexpectedValueException('$fileContents is not a string');
+        }
         //@mago-expect analyzer:mixed-assignment
-        $content = ErrorToExceptionHandler::trap(static fn(): mixed => yaml_parse_file($path));
+        $content = ErrorToExceptionHandler::trap(static fn(): mixed => yaml_parse($fileContents));
         if (!is_array($content)) {
             throw new UnexpectedValueException(sprintf('File %s does not parse to an array', $path));
         }

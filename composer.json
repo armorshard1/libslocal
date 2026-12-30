@@ -1,7 +1,7 @@
 {
     "name": "armorshard/libslocal",
     "type": "library",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "require": {
         "php": "^8.4",
         "sof3/infoapi": "dev-master#40891c93a16da918df4d93a2e16c9dc4c95fae93"
